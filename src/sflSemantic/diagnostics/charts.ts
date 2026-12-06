@@ -33,13 +33,17 @@ export function collectUnsupportedChartTypes(doc: SflDocument): SflDiagnostic[] 
   return diagnostics;
 }
 
+// Values bound to a data source, as values: <- sales.amount, come when the data does.
+const bindsValues = (series: SflBlock): boolean =>
+  series.entries.some(entry => entry.type === 'binding' && entry.binding.key === 'values');
+
 export function collectEmptySeries(doc: SflDocument): SflDiagnostic[] {
   const diagnostics: SflDiagnostic[] = [];
 
   const visit = (block: SflBlock): void => {
     if (block.kind === 'Chart') {
       for (const series of contentChildren(block).filter(child => child.kind === 'Series')) {
-        if (!directProperties(series).has('values')) {
+        if (!directProperties(series).has('values') && !bindsValues(series)) {
           diagnostics.push({
             severity: 'warning',
             code: 'series-without-values',

@@ -17,6 +17,11 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+### Fixed
+
+- `series-without-values` is no longer said for a Series whose values are bound to a data source, as `values: <- sales.amount`.
+  The values come with the data, and the chart was drawn right all along.
+
 ## [0.23.2] - 2026-11-27
 
 ### Added
