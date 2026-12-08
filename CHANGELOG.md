@@ -17,6 +17,8 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.23.3] - 2026-12-08
+
 ### Fixed
 
 - `series-without-values` is no longer said for a Series whose values are bound to a data source, as `values: <- sales.amount`.
