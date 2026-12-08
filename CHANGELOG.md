@@ -21,6 +21,8 @@ Two things count as breaking here that are easy to overlook:
 
 - `series-without-values` is no longer said for a Series whose values are bound to a data source, as `values: <- sales.amount`.
   The values come with the data, and the chart was drawn right all along.
+- `repeat-y-in-scene` is no longer said for a Repeat on a Canvas in a Scene. A Canvas is flat, and y is down on it as on any
+  page.
 
 ## [0.23.2] - 2026-11-27
 
