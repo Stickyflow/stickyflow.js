@@ -330,6 +330,8 @@ export function repeatNotes(blocks: SflBlock[], inScene = false): SflNote[] {
       }
     }
     const children = block.entries.flatMap(entry => (entry.type === 'block' ? [entry.block] : []));
-    return [...own, ...repeatNotes(children, inScene || block.kind === 'Scene')];
+    // A Canvas in a Scene is a flat surface again, where y is down as on any page.
+    const scene = block.kind === 'Canvas' ? false : inScene || block.kind === 'Scene';
+    return [...own, ...repeatNotes(children, scene)];
   });
 }
