@@ -17,6 +17,11 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+### Changed
+
+- A line chart with `categories` names them under its x axis, as a bar chart does, where it used to number the
+  steps 0, 1, 2. A line chart without categories keeps its numbers.
+
 ## [0.23.3] - 2026-12-08
 
 ### Fixed
