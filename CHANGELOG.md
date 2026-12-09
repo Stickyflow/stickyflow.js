@@ -17,6 +17,11 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+### Fixed
+
+- A stack of bars is rounded only at its ends. With `barRoundedBottom` the top segment was rounded below as well, so a stack
+  looked cut in the middle; lying down, every segment was rounded at both ends.
+
 ## [0.23.3] - 2026-12-08
 
 ### Fixed

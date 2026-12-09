@@ -1,7 +1,8 @@
 export { axisBands, chartTicks, mapChartValue, zoneColorAtValue } from './axis';
 export { barCategoryCount } from './barCategories';
 export { BAR_LABEL, barLabelSize, formatBarLabel, pillPath } from './barLabel';
-export { barPath, barShapePath, roundedBarPath } from './barShape';
+export { barPath, barShapePath, cornerBarPath, roundedBarPath } from './barShape';
+export type { BarCorners } from './barShape';
 export { computeBoxplotStats } from './boxplot';
 export { contrastTextColor, isLightColor, representativeColor, sameHueContrastColor, sameHueTint } from './colors';
 export {
