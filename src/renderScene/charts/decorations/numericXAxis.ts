@@ -5,7 +5,8 @@ import { type ChartLayout, xLabelOffset } from './layout';
 
 // A line chart puts its values one step apart from the start of the axis, so a tick there names the category of its value.
 function tickText(chart: Chart, tick: number): string {
-  const categories = chart.chartType === 'line' ? (chart.config as { categories?: string[] } | undefined)?.categories : undefined;
+  const categories =
+    chart.chartType === 'line' ? (chart.config as { categories?: string[] } | undefined)?.categories : undefined;
   const at = (tick - chart.axisX.min) / chart.axisX.step;
   return (categories && Number.isInteger(at) && categories[at]) || String(tick);
 }

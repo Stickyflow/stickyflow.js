@@ -76,11 +76,18 @@ function barPath(context: ChartRenderContext, frame: Frame, seriesIndex: number)
     );
   }
   const radius = config?.barCornerRadius ?? 2;
-  if (!context.stackedMode || chart.series.length < 2) return roundedBarPath(frame.x, frame.y, frame.width, frame.height, radius);
+  if (!context.stackedMode || chart.series.length < 2) {
+    return roundedBarPath(frame.x, frame.y, frame.width, frame.height, radius);
+  }
   // A stack lying down is rounded at its start and its end only.
   const start = seriesIndex === 0;
   const end = seriesIndex === chart.series.length - 1;
-  return cornerBarPath(frame.x, frame.y, frame.width, frame.height, radius, { topLeft: start, topRight: end, bottomRight: end, bottomLeft: start });
+  return cornerBarPath(frame.x, frame.y, frame.width, frame.height, radius, {
+    topLeft: start,
+    topRight: end,
+    bottomRight: end,
+    bottomLeft: start,
+  });
 }
 
 interface BarMark {

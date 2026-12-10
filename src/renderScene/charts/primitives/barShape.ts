@@ -33,16 +33,27 @@ export interface BarCorners {
 }
 
 // A bar rounded only at the corners that are asked for, as the ends of a stack.
-export function cornerBarPath(x: number, y: number, width: number, height: number, radius: number, corners: BarCorners): string {
+export function cornerBarPath(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+  corners: BarCorners,
+): string {
   const r = Math.max(0, Math.min(radius, width / 2, height / 2));
   const tl = corners.topLeft ? r : 0;
   const tr = corners.topRight ? r : 0;
   const br = corners.bottomRight ? r : 0;
   const bl = corners.bottomLeft ? r : 0;
+  // A square corner is a plain turn, so only a rounded one carries a curve.
+  const turn = (radius: number, cx: number, cy: number, ex: number, ey: number) =>
+    radius > 0 ? ` Q ${cx} ${cy} ${ex} ${ey}` : '';
   return (
-    `M ${x + tl} ${y} H ${x + width - tr} Q ${x + width} ${y} ${x + width} ${y + tr} ` +
-    `V ${y + height - br} Q ${x + width} ${y + height} ${x + width - br} ${y + height} ` +
-    `H ${x + bl} Q ${x} ${y + height} ${x} ${y + height - bl} V ${y + tl} Q ${x} ${y} ${x + tl} ${y} Z`
+    `M ${x + tl} ${y} H ${x + width - tr}${turn(tr, x + width, y, x + width, y + tr)}` +
+    ` V ${y + height - br}${turn(br, x + width, y + height, x + width - br, y + height)}` +
+    ` H ${x + bl}${turn(bl, x, y + height, x, y + height - bl)}` +
+    ` V ${y + tl}${turn(tl, x, y, x + tl, y)} Z`
   );
 }
 
