@@ -17,6 +17,17 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-10
+
+### Added
+
+- Five programs for `Shader`. `heatGlow` is a glowing body that grows and warms from a small cold blue to a large hot
+  orange with `heat`. `focusGrid` is a grid of circles, sharp in the middle and blurred into grain toward the edge, with
+  `progress` for how far the focus reaches and `unrest` for how much the blurred circles drift. `spectrumBands` is an
+  audio spectrum that moves like music, with kick, snare and hats, set by `level`, `beat`, `bass` and `treble`.
+  `signalSmear` is a glitching streak field with a split of colour, a dot raster and a torn edge. `prismSmear` streaks
+  what lies beneath it sideways into fringes of colour and a band of spectrum, so a text under it becomes a poster.
+
 ## [0.25.0] - 2026-12-10
 
 ### Added
