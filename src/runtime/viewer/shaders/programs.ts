@@ -24,15 +24,18 @@ import { plasmaGaugeProgram } from './builtins/plasmaGauge';
 import { pointSphereProgram } from './builtins/pointSphere';
 import { prismSlatsProgram } from './builtins/prismSlats';
 import { pulseLineProgram } from './builtins/pulseLine';
+import { rainProgram } from './builtins/rain';
 import { reactivePanelProgram } from './builtins/reactivePanel';
 import { rulerProgram } from './builtins/ruler';
 import { silkFoldsProgram } from './builtins/silkFolds';
 import { smearOrbProgram } from './builtins/smearOrb';
+import { snowProgram } from './builtins/snow';
 import { tickScaleProgram } from './builtins/tickScale';
 import { violetGlassProgram } from './builtins/violetGlass';
 import { violetGlassLightProgram } from './builtins/violetGlassLight';
 import { vortexProgram } from './builtins/vortex';
 import { wavesProgram } from './builtins/waves';
+import { windProgram } from './builtins/wind';
 import { wornProgram } from './builtins/worn';
 import type { ShaderProgram } from './types';
 
@@ -73,6 +76,9 @@ const builtins = [
   grainProgram,
   cityMapProgram,
   wornProgram,
+  rainProgram,
+  snowProgram,
+  windProgram,
 ];
 const programs = new Map<string, ShaderProgram>(builtins.map(program => [program.name, program]));
 

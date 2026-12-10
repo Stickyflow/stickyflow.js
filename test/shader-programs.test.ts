@@ -53,6 +53,9 @@ describe('shader programs', () => {
       fragmentSource: expect.stringContaining('void main()'),
     });
     expect(shaderProgram('liquidLens')).toBeUndefined();
+    expect(shaderProgram('rain')?.defaultParameters).toMatchObject({ density: 0.5, angle: 12 });
+    expect(shaderProgram('snow')?.fragmentSource).toContain('uDrift');
+    expect(shaderProgram('wind')?.fragmentSource).toContain('uGust');
     for (const name of [
       'violetGlass',
       'violetGlassLight',
