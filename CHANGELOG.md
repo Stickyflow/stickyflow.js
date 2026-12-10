@@ -17,6 +17,15 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-10
+
+### Added
+
+- `signalSmear` tears the top and the bottom into fine dark spikes with `tears`, `tearDepth` and `tearDetail`, which
+  flicker with `glitch`. New settings for the jumping bands (`bands`, `shift`), the colour split (`split`), the raster
+  of dots (`dotSize`, `dotSpacing`, `dotsSpread`, `dotsX`, `dotsY`), the scan lines (`scan`, `lineWidth`) and the dark
+  edge (`edgeWidth`, `jagged`). The defaults keep the picture it drew before.
+
 ## [0.27.0] - 2026-12-10
 
 ### Added
