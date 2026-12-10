@@ -22,6 +22,11 @@ Two things count as breaking here that are easy to overlook:
 - A line chart with `categories` names them under its x axis, as a bar chart does, where it used to number the
   steps 0, 1, 2. A line chart without categories keeps its numbers.
 
+### Fixed
+
+- A stack of bars is rounded only at its ends. With `barRoundedBottom` the top segment was rounded below as well, so a stack
+  looked cut in the middle; lying down, every segment was rounded at both ends.
+
 ## [0.23.3] - 2026-12-08
 
 ### Fixed

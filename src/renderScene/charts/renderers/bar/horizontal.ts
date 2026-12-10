@@ -3,6 +3,7 @@ import type { RenderNode } from '../../../scene';
 import { finite, paint } from '../../../scene';
 import {
   CHART_COLORS,
+  cornerBarPath,
   horizontalRows,
   mapChartValue,
   resolveChartShadow,
@@ -59,7 +60,7 @@ function barFrame(
   return { x: plot.x, y: top + seriesIndex * seriesHeight, width, height: Math.max(1, seriesHeight - barGap) };
 }
 
-function barPath(context: ChartRenderContext, frame: Frame): string {
+function barPath(context: ChartRenderContext, frame: Frame, seriesIndex: number): string {
   const { chart, plot } = context;
   const config = chart.config;
   const segments = context.stackedMode && chart.series.length > 1 ? 0 : finite(config?.barSegments, 0);
@@ -74,7 +75,12 @@ function barPath(context: ChartRenderContext, frame: Frame): string {
       config?.barSegmentSnap !== false,
     );
   }
-  return roundedBarPath(frame.x, frame.y, frame.width, frame.height, config?.barCornerRadius ?? 2);
+  const radius = config?.barCornerRadius ?? 2;
+  if (!context.stackedMode || chart.series.length < 2) return roundedBarPath(frame.x, frame.y, frame.width, frame.height, radius);
+  // A stack lying down is rounded at its start and its end only.
+  const start = seriesIndex === 0;
+  const end = seriesIndex === chart.series.length - 1;
+  return cornerBarPath(frame.x, frame.y, frame.width, frame.height, radius, { topLeft: start, topRight: end, bottomRight: end, bottomLeft: start });
 }
 
 interface BarMark {
@@ -114,7 +120,7 @@ function markOf(
       minY: frame.y,
       maxY: frame.y + frame.height,
     },
-    path: barPath(context, frame),
+    path: barPath(context, frame, seriesIndex),
     color: series.colors?.[valueIndex] ?? series.color ?? CHART_COLORS[seriesIndex % CHART_COLORS.length],
   };
 }
