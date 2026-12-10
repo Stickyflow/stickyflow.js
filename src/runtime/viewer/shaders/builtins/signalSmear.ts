@@ -98,20 +98,18 @@ void main() {
   float torn = (noise(vec2(row * 0.15, time * 0.6)) - 0.5) * uJagged;
   color = mix(color, uDark, smoothstep(1.0 - max(uEdgeWidth, 0.01), 1.0, vUv.x + torn) * clamp(uEdge, 0.0, 1.0));
 
-  // Dark jags from the top and the bottom: blocks of columns of their own depth, flickering with the glitch.
+  // The top and the bottom sink into the dark like the right edge, torn into fine spikes that flicker with the glitch.
   float tears = clamp(uTears, 0.0, 1.0);
   if (tears > 0.0) {
-    float detail = max(uTearDetail, 2.0);
-    float flicker = floor(time * (1.0 + 6.0 * glitch));
-    float aa = 1.0 / uResolution.y;
+    float detail = max(uTearDetail, 8.0);
+    float flicker = floor(time * (2.0 + 10.0 * glitch));
     for (int side = 0; side < 2; side++) {
       float s = float(side);
-      float column = floor(vUv.x * detail + hash(vec2(s, flicker)) * 3.0);
-      float on = step(1.0 - tears, hash(vec2(column, s * 31.0 + flicker)));
-      float depth = on * uTearDepth * (0.25 + 0.75 * hash(vec2(column + 3.0, s * 17.0 + flicker)));
-      depth += tears * uTearDepth * 0.15 * noise(vec2(vUv.x * detail * 0.5, s * 9.0 + time * 0.3));
+      float broad = noise(vec2(vUv.x * 5.0 + s * 11.0, time * 0.15));
+      float spike = hash(vec2(floor(vUv.x * detail), s * 13.0 + flicker));
+      float depth = uTearDepth * tears * (0.3 + 0.5 * broad + 0.45 * spike * spike * spike);
       float y = side == 0 ? 1.0 - vUv.y : vUv.y;
-      color = mix(color, uDark, 1.0 - smoothstep(depth - aa, depth + aa, y));
+      color = mix(color, uDark, 1.0 - smoothstep(depth * 0.45, depth, y));
     }
   }
 
@@ -147,7 +145,7 @@ export const signalSmearProgram: ShaderProgram = {
     jagged: 0.12,
     tears: 0,
     tearDepth: 0.12,
-    tearDetail: 40,
+    tearDetail: 160,
     colorA: '#5fcfd2',
     colorB: '#e9a2bf',
     colorC: '#ff6a3a',
