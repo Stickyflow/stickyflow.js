@@ -17,6 +17,15 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-10
+
+### Added
+
+- `typewriterLayers`, a program for `Shader` that types faded sheets of made-up letters over each other, with smeared
+  rows, ribbon colours, ruled lines, bands slipped sideways and ink that skips. Words drawn under it are typed into the
+  paper with a ghost beside them. `seed` gives another page, `rows`, `density`, `layers` and `fade` set how much is
+  typed, and `paper`, `ink` and three ribbon colours its look.
+
 ## [0.26.0] - 2026-12-10
 
 ### Added

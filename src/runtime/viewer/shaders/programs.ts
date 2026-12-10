@@ -36,6 +36,7 @@ import { smearOrbProgram } from './builtins/smearOrb';
 import { snowProgram } from './builtins/snow';
 import { spectrumBandsProgram } from './builtins/spectrumBands';
 import { tickScaleProgram } from './builtins/tickScale';
+import { typewriterLayersProgram } from './builtins/typewriterLayers';
 import { violetGlassProgram } from './builtins/violetGlass';
 import { violetGlassLightProgram } from './builtins/violetGlassLight';
 import { vortexProgram } from './builtins/vortex';
@@ -87,6 +88,7 @@ const builtins = [
   spectrumBandsProgram,
   signalSmearProgram,
   prismSmearProgram,
+  typewriterLayersProgram,
   snowProgram,
   windProgram,
 ];
