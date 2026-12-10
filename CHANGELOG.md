@@ -17,6 +17,14 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-10
+
+### Added
+
+- Three weather programs for `Shader`, each on its own: `rain` draws slanted streaks in three depths, `snow` drifting
+  flakes and `wind` long streaks that bend with gusts. They lay over what is beneath and follow any shape, so a circle
+  with `fill: none` puts weather on a round face.
+
 ## [0.24.0] - 2026-12-10
 
 ### Changed

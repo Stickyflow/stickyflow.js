@@ -18,10 +18,22 @@ const RECT_PROGRAMS: ReadonlySet<string> = new Set([
   'grain',
   'worn',
   'cityMap',
+  'rain',
+  'snow',
+  'wind',
 ]);
 
 // Programs that fill their whole surface, so the corners of the shape have to be cut from it.
-const FILLING_PROGRAMS: ReadonlySet<string> = new Set(['horizonGlow', 'lightStreaks', 'grain', 'worn', 'cityMap']);
+const FILLING_PROGRAMS: ReadonlySet<string> = new Set([
+  'horizonGlow',
+  'lightStreaks',
+  'grain',
+  'worn',
+  'cityMap',
+  'rain',
+  'snow',
+  'wind',
+]);
 
 const fillsRectangle = (context: ShapeRenderContext): boolean =>
   Boolean(context.shape.shader && RECT_PROGRAMS.has(context.shape.shader.program));
