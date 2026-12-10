@@ -17,6 +17,35 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-10
+
+### Added
+
+- `signalSmear` tears the top and the bottom into fine dark spikes with `tears`, `tearDepth` and `tearDetail`, which
+  flicker with `glitch`. New settings for the jumping bands (`bands`, `shift`), the colour split (`split`), the raster
+  of dots (`dotSize`, `dotSpacing`, `dotsSpread`, `dotsX`, `dotsY`), the scan lines (`scan`, `lineWidth`) and the dark
+  edge (`edgeWidth`, `jagged`). The defaults keep the picture it drew before.
+
+## [0.27.0] - 2026-12-10
+
+### Added
+
+- `typewriterLayers`, a program for `Shader` that types faded sheets of made-up letters over each other, with smeared
+  rows, ribbon colours, ruled lines, bands slipped sideways and ink that skips. Words drawn under it are typed into the
+  paper with a ghost beside them. `seed` gives another page, `rows`, `density`, `layers` and `fade` set how much is
+  typed, and `paper`, `ink` and three ribbon colours its look.
+
+## [0.26.0] - 2026-12-10
+
+### Added
+
+- Five programs for `Shader`. `heatGlow` is a glowing body that grows and warms from a small cold blue to a large hot
+  orange with `heat`. `focusGrid` is a grid of circles, sharp in the middle and blurred into grain toward the edge, with
+  `progress` for how far the focus reaches and `unrest` for how much the blurred circles drift. `spectrumBands` is an
+  audio spectrum that moves like music, with kick, snare and hats, set by `level`, `beat`, `bass` and `treble`.
+  `signalSmear` is a glitching streak field with a split of colour, a dot raster and a torn edge. `prismSmear` streaks
+  what lies beneath it sideways into fringes of colour and a band of spectrum, so a text under it becomes a poster.
+
 ## [0.25.0] - 2026-12-10
 
 ### Added

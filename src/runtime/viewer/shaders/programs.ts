@@ -5,12 +5,14 @@ import { cityMapProgram } from './builtins/cityMap';
 import { eclipseOrbProgram } from './builtins/eclipseOrb';
 import { emberMatrixProgram } from './builtins/emberMatrix';
 import { emberSlitsProgram } from './builtins/emberSlits';
+import { focusGridProgram } from './builtins/focusGrid';
 import { glassDotsProgram } from './builtins/glassDots';
 import { glassRefractionProgram } from './builtins/glassRefraction';
 import { glowCardProgram } from './builtins/glowCard';
 import { grainProgram } from './builtins/grain';
 import { halftoneHaloProgram } from './builtins/halftoneHalo';
 import { haloProgram } from './builtins/halo';
+import { heatGlowProgram } from './builtins/heatGlow';
 import { horizonGlowProgram } from './builtins/horizonGlow';
 import { iridescentOrbProgram } from './builtins/iridescentOrb';
 import { ledMatrixProgram } from './builtins/ledMatrix';
@@ -23,14 +25,18 @@ import { pixelConstellationProgram } from './builtins/pixelConstellation';
 import { plasmaGaugeProgram } from './builtins/plasmaGauge';
 import { pointSphereProgram } from './builtins/pointSphere';
 import { prismSlatsProgram } from './builtins/prismSlats';
+import { prismSmearProgram } from './builtins/prismSmear';
 import { pulseLineProgram } from './builtins/pulseLine';
 import { rainProgram } from './builtins/rain';
 import { reactivePanelProgram } from './builtins/reactivePanel';
 import { rulerProgram } from './builtins/ruler';
+import { signalSmearProgram } from './builtins/signalSmear';
 import { silkFoldsProgram } from './builtins/silkFolds';
 import { smearOrbProgram } from './builtins/smearOrb';
 import { snowProgram } from './builtins/snow';
+import { spectrumBandsProgram } from './builtins/spectrumBands';
 import { tickScaleProgram } from './builtins/tickScale';
+import { typewriterLayersProgram } from './builtins/typewriterLayers';
 import { violetGlassProgram } from './builtins/violetGlass';
 import { violetGlassLightProgram } from './builtins/violetGlassLight';
 import { vortexProgram } from './builtins/vortex';
@@ -77,6 +83,12 @@ const builtins = [
   cityMapProgram,
   wornProgram,
   rainProgram,
+  heatGlowProgram,
+  focusGridProgram,
+  spectrumBandsProgram,
+  signalSmearProgram,
+  prismSmearProgram,
+  typewriterLayersProgram,
   snowProgram,
   windProgram,
 ];

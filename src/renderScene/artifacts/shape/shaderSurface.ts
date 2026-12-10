@@ -21,6 +21,12 @@ const RECT_PROGRAMS: ReadonlySet<string> = new Set([
   'rain',
   'snow',
   'wind',
+  'heatGlow',
+  'focusGrid',
+  'spectrumBands',
+  'signalSmear',
+  'prismSmear',
+  'typewriterLayers',
 ]);
 
 // Programs that fill their whole surface, so the corners of the shape have to be cut from it.
@@ -33,6 +39,12 @@ const FILLING_PROGRAMS: ReadonlySet<string> = new Set([
   'rain',
   'snow',
   'wind',
+  'heatGlow',
+  'focusGrid',
+  'spectrumBands',
+  'signalSmear',
+  'prismSmear',
+  'typewriterLayers',
 ]);
 
 const fillsRectangle = (context: ShapeRenderContext): boolean =>
