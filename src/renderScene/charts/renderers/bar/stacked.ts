@@ -45,7 +45,15 @@ function slotOf(context: ChartRenderContext, mode: StackedMode): Slot {
   };
 }
 
-function pathOf(context: ChartRenderContext, x: number, y: number, height: number, slot: Slot, radius: number, seriesIndex: number): string {
+function pathOf(
+  context: ChartRenderContext,
+  x: number,
+  y: number,
+  height: number,
+  slot: Slot,
+  radius: number,
+  seriesIndex: number,
+): string {
   const { chart, plot } = context;
   const segments = chart.series.length === 1 ? finite(chart.config?.barSegments, 0) : 0;
   if (segments > 0) {
@@ -60,11 +68,18 @@ function pathOf(context: ChartRenderContext, x: number, y: number, height: numbe
     );
   }
   const roundedBottom = chart.config?.barRoundedBottom === true;
-  if (slot.outerSeriesIndex === null) return barPath(x, y, slot.barWidth, height, radius, roundedBottom);
+  if (slot.outerSeriesIndex === null) {
+    return barPath(x, y, slot.barWidth, height, radius, roundedBottom);
+  }
   // Of a stack only its top and, when asked, its bottom are rounded.
   const top = seriesIndex === slot.outerSeriesIndex;
   const bottom = roundedBottom && seriesIndex === 0;
-  return cornerBarPath(x, y, slot.barWidth, height, slot.cornerRadius, { topLeft: top, topRight: top, bottomRight: bottom, bottomLeft: bottom });
+  return cornerBarPath(x, y, slot.barWidth, height, slot.cornerRadius, {
+    topLeft: top,
+    topRight: top,
+    bottomRight: bottom,
+    bottomLeft: bottom,
+  });
 }
 
 function pushLabel(
