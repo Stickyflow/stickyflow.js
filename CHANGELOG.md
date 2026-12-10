@@ -17,6 +17,8 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-10
+
 ### Changed
 
 - A line chart with `categories` names them under its x axis, as a bar chart does, where it used to number the
