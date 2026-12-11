@@ -1,5 +1,6 @@
 import type { ShaderParameter } from '../../model/shader';
 import type { RenderOptions } from '../../render';
+import type { SnapTarget } from '../dom';
 import type { ViewBox } from './display';
 import type { OwnerRef, Unsubscribe, ViewerEventHandler, ViewerEventName } from './events';
 import type { ViewerImageExportOptions } from './export';
@@ -70,6 +71,8 @@ export interface Viewer {
   meshEdges(id: string): Float32Array | null;
   // What layers have hidden or locked in a Scene, by name. Meshes and what lies on a Canvas are not in the drawing, so CSS does not reach them.
   setMeshFlags(flags: MeshStageFlags): void;
+  // Areas beside the drawing, in its units, that moving and resizing line up with as with its own objects. An empty list ends it.
+  setSnapTargets(targets: readonly SnapTarget[]): void;
   // The meshes of a Scene that move together: dragging one of them takes the others along by the same step, while it is
   // dragged. The host is told of the one that was dragged. An empty list ends it.
   setMeshGroup(ids: readonly string[]): void;

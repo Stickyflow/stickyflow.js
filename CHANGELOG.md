@@ -17,6 +17,10 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+### Added
+
+- `viewer.setSnapTargets()` gives Smart Snap areas beside the drawing to line up with, as the other files that lie next to it on a larger stage.
+
 ## [0.28.1] - 2026-12-11
 
 ### Fixed

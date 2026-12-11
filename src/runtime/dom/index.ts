@@ -34,7 +34,9 @@ export {
   isTextLabel,
   pointerUserPoint,
   pxPerUnit,
+  type SnapTarget,
   screenRectOf,
+  setOutsideSnapTargets,
 } from './domQuery';
 export {
   axisArrowPlacements,
