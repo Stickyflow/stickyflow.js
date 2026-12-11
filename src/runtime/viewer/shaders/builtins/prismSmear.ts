@@ -19,6 +19,7 @@ uniform float uSplit;
 uniform float uWash;
 uniform float uSpectrum;
 uniform float uSpectrumX;
+uniform float uSpectrumY;
 uniform float uSpectrumWidth;
 uniform float uSpectrumAngle;
 uniform float uGrain;
@@ -78,10 +79,10 @@ void main() {
 
   color = mix(color, uPaper, smoothstep(uFocus + 0.15, 1.05, along) * clamp(uWash, 0.0, 1.0));
 
-  // A soft band of spectrum stands in the picture, upright or turned about its middle, its colours sliding slowly.
+  // A soft band of spectrum stands in the picture, upright or turned about its middle at spectrumX and spectrumY, its colours sliding slowly.
   float wide = uResolution.x / max(uResolution.y, 1.0);
   float turn = radians(uSpectrumAngle);
-  vec2 from = vec2((vUv.x - uSpectrumX) * wide, vUv.y - 0.5);
+  vec2 from = vec2((vUv.x - uSpectrumX) * wide, vUv.y - uSpectrumY);
   float side = dot(from, vec2(cos(turn), -sin(turn))) / wide;
   float up = dot(from, vec2(sin(turn), cos(turn))) + 0.5;
   float band = exp(-pow(side / max(uSpectrumWidth, 0.01), 2.0));
@@ -111,6 +112,7 @@ export const prismSmearProgram: ShaderProgram = {
     wash: 0.85,
     spectrum: 0.9,
     spectrumX: 0.93,
+    spectrumY: 0.5,
     spectrumWidth: 0.07,
     spectrumAngle: 0,
     grain: 0.3,
