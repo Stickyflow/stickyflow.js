@@ -17,6 +17,8 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.3] - 2026-12-11
+
 ### Added
 
 - `depthGlow` lies over a figure on a plain ground and turns it into a soft body of light: it swells from its outline like a cushion and is coloured from `far` over `mid` to `near`, lit along its slope with `relief` and `lightAngle`, warmed in its core with `core`, `coreSize` and `coreColor`, and blurred at its edge with `edge`. `ground` is the colour of the ground the figure stands on, `tolerance` how far a colour may differ from it and still count as ground, and `reach` how far the swelling looks.
