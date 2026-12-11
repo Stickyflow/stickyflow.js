@@ -20,6 +20,7 @@ uniform float uWash;
 uniform float uSpectrum;
 uniform float uSpectrumX;
 uniform float uSpectrumWidth;
+uniform float uSpectrumAngle;
 uniform float uGrain;
 uniform vec3 uPaper;
 uniform vec3 uFringeA;
@@ -77,11 +78,16 @@ void main() {
 
   color = mix(color, uPaper, smoothstep(uFocus + 0.15, 1.05, along) * clamp(uWash, 0.0, 1.0));
 
-  // A soft band of spectrum stands upright in the picture, its colours sliding slowly.
-  float band = exp(-pow((vUv.x - uSpectrumX) / max(uSpectrumWidth, 0.01), 2.0));
-  float flicker = 0.92 + 0.08 * sin(vUv.y * 40.0 + time * 2.0);
-  vec3 rainbow = mix(hue(0.9 - vUv.y * 0.75 + time * 0.02), vec3(1.0), 0.18);
-  float glow = exp(-pow((vUv.x - uSpectrumX + uSpectrumWidth * 1.6) / max(uSpectrumWidth * 2.2, 0.01), 2.0));
+  // A soft band of spectrum stands in the picture, upright or turned about its middle, its colours sliding slowly.
+  float wide = uResolution.x / max(uResolution.y, 1.0);
+  float turn = radians(uSpectrumAngle);
+  vec2 from = vec2((vUv.x - uSpectrumX) * wide, vUv.y - 0.5);
+  float side = dot(from, vec2(cos(turn), -sin(turn))) / wide;
+  float up = dot(from, vec2(sin(turn), cos(turn))) + 0.5;
+  float band = exp(-pow(side / max(uSpectrumWidth, 0.01), 2.0));
+  float flicker = 0.92 + 0.08 * sin(up * 40.0 + time * 2.0);
+  vec3 rainbow = mix(hue(0.9 - up * 0.75 + time * 0.02), vec3(1.0), 0.18);
+  float glow = exp(-pow((side + uSpectrumWidth * 1.6) / max(uSpectrumWidth * 2.2, 0.01), 2.0));
   color = mix(color, vec3(1.0), glow * clamp(uSpectrum, 0.0, 1.0) * 0.6);
   color = mix(color, rainbow, band * flicker * clamp(uSpectrum, 0.0, 1.0) * 0.85);
 
@@ -106,6 +112,7 @@ export const prismSmearProgram: ShaderProgram = {
     spectrum: 0.9,
     spectrumX: 0.93,
     spectrumWidth: 0.07,
+    spectrumAngle: 0,
     grain: 0.3,
     paper: '#f3f5f7',
     fringeA: '#2a6bff',
