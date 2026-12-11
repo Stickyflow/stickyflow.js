@@ -1,7 +1,7 @@
 import { indentOf } from './format';
 import type { LineRange } from './scanner';
 
-const DEFAULT_UNIT = '    ';
+const DEFAULT_UNIT = '  ';
 
 export function detectIndentUnit(lines: string[], range: LineRange): string {
   const parent = indentOf(lines[range.start]);

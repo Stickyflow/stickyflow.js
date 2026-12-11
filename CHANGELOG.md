@@ -17,6 +17,10 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+### Fixed
+
+- A block drawn into an empty Model is indented by two spaces, as SFL is written, and no longer by four.
+
 ## [0.28.0] - 2026-12-10
 
 ### Added
