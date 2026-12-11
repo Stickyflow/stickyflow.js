@@ -1,33 +1,9 @@
+import { embeddedAddress, embedImages } from '../embedAssets';
+
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const GRAPHICS = 'rect,path,ellipse,circle,line,polygon,polyline,text,image,foreignObject';
 
 export type SurfaceLayer = { svg: string } | { shader: Element };
-
-const fetched = new Map<string, Promise<string>>();
-
-function dataUrl(address: string): Promise<string> {
-  let known = fetched.get(address);
-  if (!known) {
-    known = fetch(address)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`${address}: ${response.status}`);
-        }
-        return response.blob();
-      })
-      .then(
-        blob =>
-          new Promise<string>((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result));
-            reader.onerror = () => reject(reader.error);
-            reader.readAsDataURL(blob);
-          }),
-      );
-    fetched.set(address, known);
-  }
-  return known;
-}
 
 // A picture made from SVG loads nothing from outside, so its fonts and images have to travel with it.
 async function fontsOf(page: Document, root: Element): Promise<string> {
@@ -54,7 +30,7 @@ async function fontsOf(page: Document, root: Element): Promise<string> {
       }
       const absolute = new URL(address, sheet.href ?? page.baseURI).href;
       faces.push(
-        dataUrl(absolute)
+        embeddedAddress(absolute)
           .then(
             data =>
               `@font-face{font-family:"${family}";font-weight:${style.getPropertyValue('font-weight') || 'normal'};font-style:${style.getPropertyValue('font-style') || 'normal'};src:url(${data})}`,
@@ -64,17 +40,6 @@ async function fontsOf(page: Document, root: Element): Promise<string> {
     }
   }
   return (await Promise.all(faces)).join('');
-}
-
-async function inlineImages(root: Element): Promise<void> {
-  await Promise.all(
-    [...root.querySelectorAll('image')].map(async image => {
-      const href = image.getAttribute('href');
-      if (href && !href.startsWith('data:')) {
-        image.setAttribute('href', await dataUrl(new URL(href, root.ownerDocument.baseURI).href));
-      }
-    }),
-  );
 }
 
 function chunk(root: Element, previous: number, next: number): string | undefined {
@@ -118,7 +83,7 @@ export async function surfaceLayers(
   root.setAttribute('viewBox', `0 0 ${width} ${height}`);
   root.setAttribute('xmlns', SVG_NAMESPACE);
   prepare(root);
-  await inlineImages(root);
+  await embedImages(root);
   const fonts = await fontsOf(page, root);
   if (fonts) {
     const definitions = parsed.createElementNS(SVG_NAMESPACE, 'defs');

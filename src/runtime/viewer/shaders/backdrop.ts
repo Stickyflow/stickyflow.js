@@ -1,3 +1,5 @@
+import { embedImages } from '../embedAssets';
+
 // A part of the drawing behind a surface, and the shader it lies on.
 export interface BackdropLayer {
   on?: Element;
@@ -64,7 +66,9 @@ function preparedClone(
   return clone;
 }
 
-function loadSvg(svg: SVGSVGElement, clone: SVGSVGElement): Promise<HTMLImageElement | undefined> {
+async function loadSvg(svg: SVGSVGElement, clone: SVGSVGElement): Promise<HTMLImageElement | undefined> {
+  // A picture that cannot be fetched is left out of the backdrop, as the browser would leave it out anyway; the rest still shows.
+  await embedImages(clone).catch(() => undefined);
   const markup = new XMLSerializer().serializeToString(clone);
   const image = svg.ownerDocument.createElement('img');
   return new Promise(resolve => {
@@ -100,23 +104,14 @@ export async function captureBackdropLayers(svg: SVGSVGElement, owner: Element):
   return (await Promise.all(parts)).flat();
 }
 
-export function captureShaderBackdrop(svg: SVGSVGElement, owner: Element): Promise<ShaderBackdrop | undefined> {
+export async function captureShaderBackdrop(svg: SVGSVGElement, owner: Element): Promise<ShaderBackdrop | undefined> {
   const density = Math.max(globalThis.devicePixelRatio || 1, MIN_BACKDROP_DENSITY);
   const scale = Math.min(density, MAX_BACKDROP_PIXELS / Math.max(1, Math.max(svg.clientWidth, svg.clientHeight)));
   const width = Math.max(1, Math.round(svg.clientWidth * scale));
   const height = Math.max(1, Math.round(svg.clientHeight * scale));
-  const view = svg.ownerDocument.defaultView;
-  if (!view) {
-    return Promise.resolve(undefined);
+  if (!svg.ownerDocument.defaultView) {
+    return undefined;
   }
-
-  const markup = new XMLSerializer().serializeToString(backdropClone(svg, owner, width, height));
-  const image = svg.ownerDocument.createElement('img');
-  const source = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
-
-  return new Promise(resolve => {
-    image.onload = () => resolve({ image, width, height });
-    image.onerror = () => resolve(undefined);
-    image.src = source;
-  });
+  const image = await loadSvg(svg, backdropClone(svg, owner, width, height));
+  return image ? { image, width, height } : undefined;
 }
