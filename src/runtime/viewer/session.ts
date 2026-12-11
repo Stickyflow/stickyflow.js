@@ -1,4 +1,5 @@
 import type { ShaderParameter } from '../../model/shader';
+import { type SnapTarget, setOutsideSnapTargets } from '../dom';
 import { type DocumentComponentsHandle, mountDocumentComponents } from './components';
 import { placeRulerKnobs, rulerProgress } from './components/rulerKnob';
 import type { DisplayHandle, ViewBox } from './display';
@@ -103,6 +104,10 @@ export class ViewerSession implements Viewer {
 
   setWidgetValue(componentId: string, value: string | number): boolean {
     return this.setComponentValue(componentId, value);
+  }
+
+  setSnapTargets(targets: readonly SnapTarget[]): void {
+    setOutsideSnapTargets(this.svg, targets);
   }
 
   setMeshGroup(ids: readonly string[]): void {

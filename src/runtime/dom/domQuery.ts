@@ -70,11 +70,25 @@ export function findIsometricApexCandidates(
   return results;
 }
 
-export function findSnapCandidateBounds(
-  svg: SVGSVGElement,
-  excludeIds: Set<string>,
-): Array<{ x: number; y: number; width: number; height: number }> {
-  const results: Array<{ x: number; y: number; width: number; height: number }> = [];
+export interface SnapTarget {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+// Areas outside the drawing that moves and resizes also line up with, as what lies beside it on a larger stage.
+const outsideTargets = new WeakMap<SVGSVGElement, readonly SnapTarget[]>();
+
+export function setOutsideSnapTargets(svg: SVGSVGElement, targets: readonly SnapTarget[]): void {
+  outsideTargets.set(
+    svg,
+    targets.map(target => ({ ...target })),
+  );
+}
+
+export function findSnapCandidateBounds(svg: SVGSVGElement, excludeIds: Set<string>): SnapTarget[] {
+  const results: SnapTarget[] = [...(outsideTargets.get(svg) ?? [])];
   svg.querySelectorAll<SVGGraphicsElement>('[data-sf-primary][data-sf-id]').forEach(node => {
     const id = node.getAttribute('data-sf-id');
     const role = node.getAttribute('data-sf-role');

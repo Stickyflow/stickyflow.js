@@ -58,6 +58,7 @@ export function createFakeViewer(): FakeViewer {
     setMeshEditing: () => undefined,
     setMeshGrid: () => undefined,
     setMeshFlags: () => undefined,
+    setSnapTargets: () => undefined,
     setMeshGroup: () => undefined,
     selectMeshItem: () => false,
     setWidgetValue: () => false,
