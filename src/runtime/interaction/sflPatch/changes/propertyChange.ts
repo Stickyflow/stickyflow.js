@@ -1,8 +1,16 @@
 import type { PropertyChangeEvent, PropertyValue } from '../../events';
-import { childIndent } from '../blockInsert';
+import { childIndent, insertBlockLines } from '../blockInsert';
 import { insertDirectProperty, replacePropertyValue } from '../edits/propertyValues';
 import { escapeSflString } from '../format';
-import { findDirectProperty, findOwnerBlock, type PropertySpan, parsePropertyPath, resolveBlocks } from '../scanner';
+import {
+  findDirectProperty,
+  findOwnerBlock,
+  type LineRange,
+  type PropertyPath,
+  type PropertySpan,
+  parsePropertyPath,
+  resolveBlocks,
+} from '../scanner';
 import { growListElement, replaceListElement } from './listElement';
 
 const NESTED_STYLE_DEPTH = 2;
@@ -21,7 +29,7 @@ export function applyPropertyChange(sfl: string, event: PropertyChangeEvent): st
 
   const range = resolveBlocks(lines, owner, path.blocks);
   if (range === null) {
-    return sfl;
+    return insertMissingBlocks(lines, owner, path, event) ?? sfl;
   }
 
   const span =
@@ -55,6 +63,51 @@ export function applyPropertyChange(sfl: string, event: PropertyChangeEvent): st
   }
 
   replacePropertyValue(lines, span, next);
+  return lines.join('\n');
+}
+
+// A block named without an id, such as `style`, is written when the owner does not have it yet.
+function insertMissingBlocks(
+  lines: string[],
+  owner: LineRange,
+  path: PropertyPath,
+  event: PropertyChangeEvent,
+): string | null {
+  if (path.property.indices.length > 0) {
+    return null;
+  }
+  let range = owner;
+  let depth = 0;
+  for (const block of path.blocks) {
+    const next = resolveBlocks(lines, range, [block]);
+    if (next === null) {
+      break;
+    }
+    range = next;
+    depth++;
+  }
+  const missing = path.blocks.slice(depth);
+  if (missing.some(block => block.id !== undefined)) {
+    return null;
+  }
+  const entry = `${path.property.name}: ${formatValue(event.value, undefined, event.quote)}`;
+  if (range.start === range.end) {
+    const line = lines[range.start];
+    const closeAt = line.lastIndexOf('}');
+    if (closeAt === -1 || new RegExp(`[{;]\\s*${missing[0].name}\\s*\\{`).test(line)) {
+      return null;
+    }
+    const inline = missing.reduceRight((inner, block) => `${block.name} { ${inner} }`, entry);
+    const before = line.slice(0, closeAt).replace(/\s+$/, '');
+    const separator = /\{$/.test(before) ? ' ' : '; ';
+    lines[range.start] = `${before}${separator}${inline} }${line.slice(closeAt + 1)}`;
+    return lines.join('\n');
+  }
+  insertBlockLines(lines, range, base => [
+    ...missing.map((block, step) => `${base}${'    '.repeat(step)}${block.name} {`),
+    `${base}${'    '.repeat(missing.length)}${entry}`,
+    ...missing.map((_, step) => `${base}${'    '.repeat(missing.length - 1 - step)}}`),
+  ]);
   return lines.join('\n');
 }
 
