@@ -17,6 +17,12 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.4] - 2026-12-12
+
+### Fixed
+
+- `applyPropertyChange` writes a property in `style` or `layout` when the owner has no such block yet, such as `style.fill` on a shape whose look comes only from a `Style` class. The block is written with the property in it; before, the change was lost without notice. Blocks with an id, such as `Series[x]`, are still not created.
+
 ## [0.28.3] - 2026-12-11
 
 ### Added
