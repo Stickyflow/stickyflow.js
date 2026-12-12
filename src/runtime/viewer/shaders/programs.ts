@@ -2,6 +2,7 @@ import { buttonProgram } from './builtins/button';
 import { chromaticGlassPlateProgram } from './builtins/chromaticGlassPlate';
 import { chromaticHaloProgram } from './builtins/chromaticHalo';
 import { cityMapProgram } from './builtins/cityMap';
+import { depthGlowProgram } from './builtins/depthGlow';
 import { eclipseOrbProgram } from './builtins/eclipseOrb';
 import { emberMatrixProgram } from './builtins/emberMatrix';
 import { emberSlitsProgram } from './builtins/emberSlits';
@@ -89,6 +90,7 @@ const builtins = [
   signalSmearProgram,
   prismSmearProgram,
   typewriterLayersProgram,
+  depthGlowProgram,
   snowProgram,
   windProgram,
 ];

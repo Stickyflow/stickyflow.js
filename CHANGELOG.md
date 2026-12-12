@@ -17,6 +17,14 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.3] - 2026-12-11
+
+### Added
+
+- `depthGlow` lies over a figure on a plain ground and turns it into a soft body of light: it swells from its outline like a cushion and is coloured from `far` over `mid` to `near`, lit along its slope with `relief` and `lightAngle`, warmed in its core with `core`, `coreSize` and `coreColor`, and blurred at its edge with `edge`. `ground` is the colour of the ground the figure stands on, `tolerance` how far a colour may differ from it and still count as ground, and `reach` how far the swelling looks.
+- `prismSmear` turns its band of spectrum about its middle with `spectrumAngle`, in degrees; 0 keeps it upright. `spectrumY` sets the height of that middle, which moves the colours along the band and the point it turns about.
+- A shader that reads what lies under it now also sees the pictures there.
+
 ## [0.28.2] - 2026-12-11
 
 ### Added
