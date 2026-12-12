@@ -252,6 +252,46 @@ describe('applyPropertyChange — inserting a missing property', () => {
     expect(chartOf(next).series[0].colors).toEqual([null, null, '#db2777']);
   });
 
+  describe('a style block the shape does not have yet', () => {
+    const shape = (id = 'a'): OwnerRef => ({ role: 'shape', id });
+    const fillOf = (sfl: string, id = 'a') => sflToRenderInput(sfl).shapes.find(item => item.id === id)?.fillColor;
+    const CLASSED = `sfl 1.7
+Style s { fill: "#000000" }
+Model m {
+  Shape a : s {
+    text: "A"
+    layout { position: 0, 0; size: 80, 40 }
+  }
+  Shape b : s { text: "B"; layout { position: 100, 0; size: 80, 40 } }
+  Shape c : s { text: "C"; style { stroke: "#111111" } }
+}
+`;
+
+    it('writes a style block into a multiline shape', () => {
+      const next = applyPropertyChange(CLASSED, { owner: shape(), path: 'style.fill', value: '#ff00aa', quote: true });
+      expect(next).toMatch(/ {4}style \{\n {6}fill: "#ff00aa"\n {4}\}\n {2}\}/);
+      expect(fillOf(next)).toBe('#ff00aa');
+      expect(render(next).diagnostics).toEqual([]);
+    });
+
+    it('writes a style block into a single-line shape', () => {
+      const next = applyPropertyChange(CLASSED, {
+        owner: shape('b'),
+        path: 'style.fill',
+        value: '#ff00aa',
+        quote: true,
+      });
+      expect(next).toContain('size: 80, 40 }; style { fill: "#ff00aa" } }');
+      expect(fillOf(next, 'b')).toBe('#ff00aa');
+    });
+
+    it('does not write a second style block into a single-line shape', () => {
+      expect(
+        applyPropertyChange(CLASSED, { owner: shape('c'), path: 'style.fill', value: '#ff00aa', quote: true }),
+      ).toBe(CLASSED);
+    });
+  });
+
   it('refuses to create a nested-index property that does not exist', () => {
     expect(applyPropertyChange(BAR, { owner: chart(), path: 'Series[online].missing[0][1]', value: 1 })).toBe(BAR);
   });
