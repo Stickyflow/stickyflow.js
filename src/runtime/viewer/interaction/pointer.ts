@@ -1,14 +1,13 @@
 import { isCameraGesture, resolveOwner } from '../../dom';
 import type { DisplayHandle } from '../display';
 import type { Emitter } from '../events';
-import { MESH_STAGE_ATTR } from '../mesh/stageTypes';
 import type { DirectCamera } from './directCamera';
 import { isSelectionOverlayControl, OwnerPointerController } from './pointerSelection';
 import type { SelectionController } from './selectionController';
 
 const DRAG_THRESHOLD = 4;
-const LEFT_BUTTON_HELD = 1;
-const RIGHT_BUTTON_HELD = 2;
+const MIDDLE_BUTTON = 1;
+const MIDDLE_BUTTON_HELD = 4;
 
 interface PointerDownState {
   x: number;
@@ -44,41 +43,29 @@ class PointerInteractionSession {
     this.#display.svg.addEventListener('pointerdown', this.#onPointerDown);
     this.#display.svg.addEventListener('pointermove', this.#onPointerMove);
     this.#display.svg.addEventListener('pointerup', this.#onPointerUp);
-    this.#display.svg.addEventListener('contextmenu', this.#onMenu);
+    this.#display.svg.addEventListener('mousedown', this.#onMouseDown);
     return () => this.#destroy();
   }
 
-  // The right button moves the drawing then, so its menu stays away.
-  readonly #onMenu = (event: Event): void => {
-    if (this.#direct.on) {
+  // A press of the middle button would start the scrolling of the browser.
+  readonly #onMouseDown = (event: MouseEvent): void => {
+    if (this.#direct.on && event.button === MIDDLE_BUTTON) {
       event.preventDefault();
     }
   };
 
   #holdsCamera(event: PointerEvent): boolean {
-    return isCameraGesture(event) || (this.#direct.on && (event.buttons & RIGHT_BUTTON_HELD) !== 0);
-  }
-
-  // A finger is left to the page, which scrolls with it.
-  #dragsGround(event: PointerEvent): boolean {
-    return this.#direct.on && event.pointerType !== 'touch' && (event.buttons & LEFT_BUTTON_HELD) !== 0;
-  }
-
-  // Where a drag has nothing else to do. In a Scene it turns the camera.
-  #isGround(target: Element | null): boolean {
-    if (isSelectionOverlayControl(target) || target?.closest(`[${MESH_STAGE_ATTR}]`)) {
-      return false;
-    }
-    return !this.#selectable || !resolveOwner(target);
+    return isCameraGesture(event) || (this.#direct.on && (event.buttons & MIDDLE_BUTTON_HELD) !== 0);
   }
 
   readonly #onPointerDown = (event: PointerEvent): void => {
     const target = event.target as Element | null;
+    const overContent = Boolean(resolveOwner(target)) || isSelectionOverlayControl(target);
     this.#down = {
       x: event.clientX,
       y: event.clientY,
       moved: false,
-      panable: this.#holdsCamera(event) || this.#isGround(target),
+      panable: this.#holdsCamera(event) || !overContent,
     };
   };
 
@@ -110,7 +97,7 @@ class PointerInteractionSession {
     if (!this.#down.moved) {
       return false;
     }
-    if (this.#down.panable && (this.#holdsCamera(event) || this.#dragsGround(event))) {
+    if (this.#down.panable && this.#holdsCamera(event)) {
       if (this.#direct.on && event.isTrusted) {
         this.#display.svg.setPointerCapture?.(event.pointerId);
       }
@@ -123,7 +110,7 @@ class PointerInteractionSession {
     this.#display.svg.removeEventListener('pointerdown', this.#onPointerDown);
     this.#display.svg.removeEventListener('pointermove', this.#onPointerMove);
     this.#display.svg.removeEventListener('pointerup', this.#onPointerUp);
-    this.#display.svg.removeEventListener('contextmenu', this.#onMenu);
+    this.#display.svg.removeEventListener('mousedown', this.#onMouseDown);
   }
 }
 

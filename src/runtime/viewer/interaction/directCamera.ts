@@ -20,7 +20,7 @@ export function bindDirectCamera(
     }
   };
   const onPress = (event: PointerEvent): void => {
-    if (event.button === 0) {
+    if (event.button === 0 || event.button === 1) {
       set(true);
     }
   };
