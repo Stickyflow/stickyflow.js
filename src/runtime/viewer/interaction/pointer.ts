@@ -5,6 +5,8 @@ import { isSelectionOverlayControl, OwnerPointerController } from './pointerSele
 import type { SelectionController } from './selectionController';
 
 const DRAG_THRESHOLD = 4;
+const RIGHT_BUTTON_HELD = 2;
+
 interface PointerDownState {
   x: number;
   y: number;
@@ -18,25 +20,40 @@ export interface PointerInteractionBinding {
   diagramId: string;
   selection: SelectionController;
   selectable: boolean;
+  direct: boolean;
 }
 
 class PointerInteractionSession {
   readonly #display: DisplayHandle;
   readonly #ownerPointer: OwnerPointerController;
   readonly #selectable: boolean;
+  readonly #direct: boolean;
   #down: PointerDownState | null = null;
 
-  constructor(display: DisplayHandle, ownerPointer: OwnerPointerController, selectable: boolean) {
+  constructor(display: DisplayHandle, ownerPointer: OwnerPointerController, selectable: boolean, direct: boolean) {
     this.#display = display;
     this.#ownerPointer = ownerPointer;
     this.#selectable = selectable;
+    this.#direct = direct;
   }
 
   bind(): () => void {
     this.#display.svg.addEventListener('pointerdown', this.#onPointerDown);
     this.#display.svg.addEventListener('pointermove', this.#onPointerMove);
     this.#display.svg.addEventListener('pointerup', this.#onPointerUp);
+    this.#display.svg.addEventListener('contextmenu', this.#onMenu);
     return () => this.#destroy();
+  }
+
+  // The right button moves the drawing then, so its menu stays away.
+  readonly #onMenu = (event: Event): void => {
+    if (this.#direct) {
+      event.preventDefault();
+    }
+  };
+
+  #movesDrawing(event: PointerEvent): boolean {
+    return isCameraGesture(event) || (this.#direct && (event.buttons & RIGHT_BUTTON_HELD) !== 0);
   }
 
   readonly #onPointerDown = (event: PointerEvent): void => {
@@ -46,7 +63,7 @@ class PointerInteractionSession {
       x: event.clientX,
       y: event.clientY,
       moved: false,
-      panable: isCameraGesture(event) || !overContent,
+      panable: this.#movesDrawing(event) || !overContent,
     };
   };
 
@@ -78,7 +95,7 @@ class PointerInteractionSession {
     if (!this.#down.moved) {
       return false;
     }
-    if (this.#down.panable && isCameraGesture(event)) {
+    if (this.#down.panable && this.#movesDrawing(event)) {
       this.#display.panBy(event.movementX, event.movementY);
     }
     return true;
@@ -88,11 +105,12 @@ class PointerInteractionSession {
     this.#display.svg.removeEventListener('pointerdown', this.#onPointerDown);
     this.#display.svg.removeEventListener('pointermove', this.#onPointerMove);
     this.#display.svg.removeEventListener('pointerup', this.#onPointerUp);
+    this.#display.svg.removeEventListener('contextmenu', this.#onMenu);
   }
 }
 
 export function bindPointerInteraction(binding: PointerInteractionBinding): () => void {
-  const { display, emitter, diagramId, selection, selectable } = binding;
+  const { display, emitter, diagramId, selection, selectable, direct } = binding;
   const ownerPointer = new OwnerPointerController(display.svg, emitter, diagramId, selection);
-  return new PointerInteractionSession(display, ownerPointer, selectable).bind();
+  return new PointerInteractionSession(display, ownerPointer, selectable, direct).bind();
 }

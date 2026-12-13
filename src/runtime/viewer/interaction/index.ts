@@ -16,6 +16,7 @@ export interface InteractionHandle {
 
 export interface BindInteractionOptions {
   selectable?: boolean;
+  directCamera?: boolean;
 }
 
 export function bindInteraction(
@@ -25,9 +26,10 @@ export function bindInteraction(
   options: BindInteractionOptions = {},
 ): InteractionHandle {
   const selectable = options.selectable ?? true;
+  const direct = options.directCamera ?? false;
   const selection = new SelectionController(display.svg, emitter, diagramId);
-  const unbindPointer = bindPointerInteraction({ display, emitter, diagramId, selection, selectable });
-  const unbindWheel = bindWheelZoom(display, selection);
+  const unbindPointer = bindPointerInteraction({ display, emitter, diagramId, selection, selectable, direct });
+  const unbindWheel = bindWheelZoom(display, selection, direct);
   const unbindKeyboard = bindKeyboardSelection(display.svg, selection, selectable);
   const changeFlash = createChangeFlash(display.svg);
   return {

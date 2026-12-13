@@ -17,6 +17,12 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.5] - 2026-12-13
+
+### Added
+
+- `directCamera` in the options of `createViewer` is for a drawing that fills its page: the wheel zooms without Ctrl, by how far it turned, and a drag with the right button moves the drawing. It holds for a Scene as well. Off by default, so the page around an embedded drawing still scrolls.
+
 ## [0.28.4] - 2026-12-12
 
 ### Fixed

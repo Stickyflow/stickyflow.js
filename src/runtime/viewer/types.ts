@@ -19,6 +19,8 @@ export interface ViewerOptions {
   svg?: string;
   interactive?: boolean;
   selectable?: boolean;
+  // For a drawing that fills its page: the wheel zooms without a key and the right button moves the drawing, in a Scene as well.
+  directCamera?: boolean;
   // True lays the canvases of shader surfaces under the drawing instead of inside it. Left out, this is done in the browsers that
   // draw a canvas inside a drawing wrongly, as those on an iPhone.
   shaderSurfacesOutside?: boolean;
