@@ -1,3 +1,5 @@
+import { hasMovingShader } from '../shaders/motion';
+import type { SurfaceClock } from '../shaders/surfaceClock';
 import { type Box, rayAt } from './camera';
 import { STUDIO_DARK } from './environment';
 import { lightingOf } from './lighting';
@@ -59,6 +61,7 @@ export class MeshStage {
   private destroyed = false;
   private readonly svg: SVGSVGElement;
   private readonly options: MeshStageOptions;
+  private readonly clock: SurfaceClock;
   private host: Element;
   private readonly placement = new StagePlacement();
   private readonly view: StageView;
@@ -67,10 +70,11 @@ export class MeshStage {
   private readonly gestures: StageGestures;
   private readonly handles: StageHandles;
 
-  constructor(host: Element, svg: SVGSVGElement, options: MeshStageOptions) {
+  constructor(host: Element, svg: SVGSVGElement, options: MeshStageOptions, clock: SurfaceClock) {
     this.host = host;
     this.svg = svg;
     this.options = options;
+    this.clock = clock;
     this.view = new StageView(host, svg);
     this.anchors = new StageAnchors(svg);
     this.loader = new StageLoader({
@@ -170,10 +174,12 @@ export class MeshStage {
     }
     this.renderer = new MeshRenderer(gl);
     this.renderer.tracing = this.tracing;
+    this.renderer.clock = this.clock;
     this.renderer.plainShadows = this.plainShadows;
     this.textures = new SurfaceTextures(
       this.renderer,
       canvas,
+      this.clock,
       () => this.schedule(),
       message => this.report(message),
     );
@@ -537,6 +543,15 @@ export class MeshStage {
       this.renderer.plainShadows = on;
     }
     this.schedule();
+  }
+
+  // At rest the picture of a Scene with an environment is traced at one moment, so its surfaces stand still.
+  moves(): boolean {
+    const { environment, surfaces = [] } = this.placement.data;
+    if (environment && this.tracing) {
+      return false;
+    }
+    return surfaces.some(surface => hasMovingShader(new DOMParser().parseFromString(surface.svg, 'image/svg+xml')));
   }
 
   setTracing(tracing: boolean): void {

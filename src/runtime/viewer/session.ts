@@ -16,7 +16,7 @@ import type {
   MeshStageFlags,
 } from './mesh/stage';
 import { type MeshStagesHandle, mountMeshStages } from './mesh/stage';
-import { mountShaderSurfaces, type ShaderSurfaceHandle } from './shaders';
+import { hasMovingShader, mountShaderSurfaces, type ShaderSurfaceHandle } from './shaders';
 import { assertViewerUpdateContract, renderViewerSource } from './source';
 import type { Viewer, ViewerOptions, ViewerSource } from './types';
 
@@ -219,6 +219,11 @@ export class ViewerSession implements Viewer {
 
   setPaused(paused: boolean): void {
     this.shaderSurfaces.setPaused(paused);
+    this.meshStages.setPaused(paused);
+  }
+
+  moves(): boolean {
+    return hasMovingShader(this.svg) || this.meshStages.moves();
   }
 
   clearOverrides(): void {

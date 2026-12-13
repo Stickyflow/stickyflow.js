@@ -1,4 +1,5 @@
 import { DEFAULT_LIGHT, type Mesh, type MeshGround, type Vec3 } from '../../../model/mesh';
+import type { SurfaceClock } from '../shaders/surfaceClock';
 import { Accumulation, halton } from './accumulation';
 import {
   type Box,
@@ -382,6 +383,7 @@ export class MeshRenderer {
 
   // Off, the still picture is not traced: the stage shows the quick picture only.
   tracing = true;
+  clock: SurfaceClock | undefined;
   // Off, a picture that is not traced has no shadows of the environment, neither on the meshes nor on the ground. Only the
   // traced one has them.
   plainShadows = true;
@@ -644,7 +646,7 @@ export class MeshRenderer {
     const key = this.viewKey(meshes, camera, options);
     if (key !== this.stillKey) {
       this.stillKey = key;
-      this.stillTime = now / 1000;
+      this.stillTime = this.clock?.now() ?? now / 1000;
       this.settled = now + SETTLE_MS;
       this.accumulation.reset();
       this.drawFrame(meshes, camera, options, null, null);

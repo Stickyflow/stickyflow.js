@@ -93,6 +93,8 @@ export interface Viewer {
   // Turns the camera of a Scene to another side, to another point, or both. With `animate` it goes there in a short while.
   setMeshCamera(camera: Partial<MeshCamera>, options?: { animate?: boolean }): void;
   setWidgetValue(componentId: string, value: string | number): boolean;
+  // Whether the drawing changes with time on its own: by a shader that runs, also on a Canvas of a Scene.
+  moves(): boolean;
   setPaused(paused: boolean): void;
   clearOverrides(): void;
   update(next: ViewerSource): void;
