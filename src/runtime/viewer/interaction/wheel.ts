@@ -1,5 +1,6 @@
 import { isCameraGesture } from '../../dom';
 import type { DisplayHandle } from '../display';
+import type { DirectCamera } from './directCamera';
 import type { SelectionController } from './selectionController';
 
 const NOTCH_PIXELS = 100;
@@ -12,9 +13,13 @@ export function wheelZoomFactor(event: { ctrlKey: boolean; metaKey: boolean; del
   return 1.1 ** -Math.max(-1, Math.min(1, event.deltaY / NOTCH_PIXELS));
 }
 
-export function bindWheelZoom(display: DisplayHandle, selection: SelectionController, direct = false): () => void {
+export function bindWheelZoom(
+  display: DisplayHandle,
+  selection: SelectionController,
+  direct: DirectCamera,
+): () => void {
   const onWheel = (event: WheelEvent) => {
-    if (!direct && !isCameraGesture(event)) {
+    if (!direct.on && !isCameraGesture(event)) {
       return;
     }
     event.preventDefault();

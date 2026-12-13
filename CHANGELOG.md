@@ -21,7 +21,7 @@ Two things count as breaking here that are easy to overlook:
 
 ### Added
 
-- `directCamera` in the options of `createViewer` is for a drawing that fills its page: the wheel zooms without Ctrl, by how far it turned, and a drag with the right button moves the drawing. It holds for a Scene as well. Off by default, so the page around an embedded drawing still scrolls.
+- `directCamera` in the options of `createViewer`: the wheel zooms without Ctrl, by how far it turned, and a drag with the right button moves the drawing. It holds for a Scene as well. `true` is for a drawing that fills its page. `'pressed'` is for a drawing within a page that scrolls: the camera is direct from a press on the drawing until the pointer leaves it. Off by default.
 
 ## [0.28.4] - 2026-12-12
 

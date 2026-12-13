@@ -4,6 +4,7 @@ import type { SnapTarget } from '../dom';
 import type { ViewBox } from './display';
 import type { OwnerRef, Unsubscribe, ViewerEventHandler, ViewerEventName } from './events';
 import type { ViewerImageExportOptions } from './export';
+import type { DirectCameraMode } from './interaction/directCamera';
 import type {
   MeshCamera,
   MeshObjectPoint,
@@ -19,8 +20,9 @@ export interface ViewerOptions {
   svg?: string;
   interactive?: boolean;
   selectable?: boolean;
-  // For a drawing that fills its page: the wheel zooms without a key and the right button moves the drawing, in a Scene as well.
-  directCamera?: boolean;
+  // The wheel zooms without a key and the right button moves the drawing, in a Scene as well. True is for a drawing that fills its
+  // page. 'pressed' is for one within a page that scrolls: it holds from a press on the drawing until the pointer leaves it.
+  directCamera?: DirectCameraMode;
   // True lays the canvases of shader surfaces under the drawing instead of inside it. Left out, this is done in the browsers that
   // draw a canvas inside a drawing wrongly, as those on an iPhone.
   shaderSurfacesOutside?: boolean;

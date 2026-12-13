@@ -1,6 +1,7 @@
 import { isCameraGesture, resolveOwner } from '../../dom';
 import type { DisplayHandle } from '../display';
 import type { Emitter } from '../events';
+import type { DirectCamera } from './directCamera';
 import { isSelectionOverlayControl, OwnerPointerController } from './pointerSelection';
 import type { SelectionController } from './selectionController';
 
@@ -20,17 +21,17 @@ export interface PointerInteractionBinding {
   diagramId: string;
   selection: SelectionController;
   selectable: boolean;
-  direct: boolean;
+  direct: DirectCamera;
 }
 
 class PointerInteractionSession {
   readonly #display: DisplayHandle;
   readonly #ownerPointer: OwnerPointerController;
   readonly #selectable: boolean;
-  readonly #direct: boolean;
+  readonly #direct: DirectCamera;
   #down: PointerDownState | null = null;
 
-  constructor(display: DisplayHandle, ownerPointer: OwnerPointerController, selectable: boolean, direct: boolean) {
+  constructor(display: DisplayHandle, ownerPointer: OwnerPointerController, selectable: boolean, direct: DirectCamera) {
     this.#display = display;
     this.#ownerPointer = ownerPointer;
     this.#selectable = selectable;
@@ -47,13 +48,13 @@ class PointerInteractionSession {
 
   // The right button moves the drawing then, so its menu stays away.
   readonly #onMenu = (event: Event): void => {
-    if (this.#direct) {
+    if (this.#direct.on) {
       event.preventDefault();
     }
   };
 
   #movesDrawing(event: PointerEvent): boolean {
-    return isCameraGesture(event) || (this.#direct && (event.buttons & RIGHT_BUTTON_HELD) !== 0);
+    return isCameraGesture(event) || (this.#direct.on && (event.buttons & RIGHT_BUTTON_HELD) !== 0);
   }
 
   readonly #onPointerDown = (event: PointerEvent): void => {

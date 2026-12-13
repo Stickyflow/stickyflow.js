@@ -49,12 +49,12 @@ export class ViewerSession implements Viewer {
         objectChange: (id, box) => this.emitter.emit('meshObjectChange', { diagramId, id, ...box }),
       },
     });
-    this.meshStages.setDirectCamera(options.directCamera ?? false);
     this.documentComponents = mountDocumentComponents(this.display.svg);
     this.interaction = options.interactive
       ? bindInteraction(this.display, this.emitter, diagramId, {
           selectable: options.selectable,
           directCamera: options.directCamera,
+          directChanged: on => this.meshStages.setDirectCamera(on),
         })
       : null;
     this.placeKnobs();
