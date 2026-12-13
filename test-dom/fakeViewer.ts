@@ -62,6 +62,7 @@ export function createFakeViewer(): FakeViewer {
     setMeshGroup: () => undefined,
     selectMeshItem: () => false,
     setWidgetValue: () => false,
+    moves: () => false,
     setPaused: () => undefined,
     clearOverrides: () => undefined,
     update: (_next: ViewerSource) => undefined,

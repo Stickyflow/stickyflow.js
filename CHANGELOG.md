@@ -17,6 +17,17 @@ Two things count as breaking here that are easy to overlook:
 
 ## [Unreleased]
 
+## [0.28.5] - 2026-12-13
+
+### Added
+
+- `directCamera` in the options of `createViewer`: the wheel zooms without Ctrl, by how far it turned, and a drag with the middle button moves the drawing. Both hold for a Scene as well. `true` is for a drawing that fills its page. `'pressed'` is for a drawing within a page that scrolls: the camera is direct from a press on the drawing until the pointer leaves it. Off by default.
+- `viewer.moves()` tells whether a drawing changes with time on its own, by a shader that runs, also on a Canvas of a Scene. A page can show a pause button only where there is something to hold.
+
+### Fixed
+
+- `viewer.setPaused()` also holds the shaders on a Canvas of a Scene. Before, they ran on.
+
 ## [0.28.4] - 2026-12-12
 
 ### Fixed

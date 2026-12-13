@@ -50,6 +50,9 @@ export interface MeshStagesHandle {
   setDirectCamera(direct: boolean): void;
   setSteadyCamera(steady: boolean): void;
   setTracing(tracing: boolean): void;
+  // Holds the shaders on the surfaces.
+  setPaused(paused: boolean): void;
+  moves(): boolean;
   setPlainShadows(on: boolean): void;
   setMovingShadows(on: boolean): void;
   // What the layers of a host have hidden or locked, by name.

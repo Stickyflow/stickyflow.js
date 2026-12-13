@@ -1,3 +1,4 @@
+import { createSurfaceClock, type SurfaceClock } from '../shaders/surfaceClock';
 import { MeshStage } from './meshStage';
 import {
   dataOf,
@@ -39,6 +40,7 @@ class MeshStages implements MeshStagesHandle {
   private movingShadows = true;
   private steadyCamera = false;
   private tracing = true;
+  private readonly clock: SurfaceClock;
   private flags: MeshStageFlags = { hidden: [], locked: [] };
   private readonly svg: SVGSVGElement;
   private readonly options: MeshStageOptions;
@@ -46,6 +48,7 @@ class MeshStages implements MeshStagesHandle {
   constructor(svg: SVGSVGElement, options: MeshStageOptions) {
     this.svg = svg;
     this.options = options;
+    this.clock = createSurfaceClock(svg.ownerDocument.defaultView);
     if (options.interactive) {
       svg.addEventListener('pointerdown', this.onPointerDown);
     }
@@ -68,7 +71,7 @@ class MeshStages implements MeshStagesHandle {
       if (stage) {
         stage.update(host);
       } else {
-        const created = new MeshStage(host, this.svg, this.options);
+        const created = new MeshStage(host, this.svg, this.options, this.clock);
         created.setEditing(this.editing);
         created.setGrid(this.grid);
         created.setDirectCamera(this.directCamera);
@@ -170,6 +173,14 @@ class MeshStages implements MeshStagesHandle {
     for (const stage of this.stages.values()) {
       stage.setTracing(tracing);
     }
+  }
+
+  setPaused(paused: boolean): void {
+    this.clock.setPaused(paused);
+  }
+
+  moves(): boolean {
+    return [...this.stages.values()].some(stage => stage.moves());
   }
 
   setPlainShadows(on: boolean): void {

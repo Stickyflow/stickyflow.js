@@ -2,6 +2,7 @@ import type { MeshSurface } from '../../../model/mesh';
 import { hideBaseGeometry, planeSurface } from '../shaders/createSurface';
 import { shaderProgram } from '../shaders/programs';
 import { uploadSurface } from '../shaders/renderSurface';
+import type { SurfaceClock } from '../shaders/surfaceClock';
 import { type Mat4, modelMatrix } from './matrix';
 import type { MeshRenderer, PlaneLayer } from './renderer';
 import { rasterize, surfaceLayers } from './surfaceLayers';
@@ -33,17 +34,20 @@ export class SurfaceTextures {
   private readonly hiddenOn = new Map<string, string[]>();
   private readonly renderer: MeshRenderer;
   private readonly canvas: HTMLCanvasElement;
+  private readonly clock: SurfaceClock;
   private readonly changed: () => void;
   private readonly failed: (message: string) => void;
 
   constructor(
     renderer: MeshRenderer,
     canvas: HTMLCanvasElement,
+    clock: SurfaceClock,
     changed: () => void,
     failed: (message: string) => void,
   ) {
     this.renderer = renderer;
     this.canvas = canvas;
+    this.clock = clock;
     this.changed = changed;
     this.failed = failed;
   }
@@ -171,7 +175,7 @@ export class SurfaceTextures {
         height / surface.height,
       ],
       upload: (time?: number) => {
-        uploadSurface(shader, width * level, height * level, level, time ?? performance.now() / 1000);
+        uploadSurface(shader, width * level, height * level, level, time ?? this.clock.now());
         gl.uniform2f(corner, width > 0 ? radius / width : 0, height > 0 ? radius / height : 0);
       },
     };
