@@ -21,7 +21,7 @@ Two things count as breaking here that are easy to overlook:
 
 ### Added
 
-- `directCamera` in the options of `createViewer`: the wheel zooms without Ctrl, by how far it turned, and a drag with the right button moves the drawing. It holds for a Scene as well. `true` is for a drawing that fills its page. `'pressed'` is for a drawing within a page that scrolls: the camera is direct from a press on the drawing until the pointer leaves it. Off by default.
+- `directCamera` in the options of `createViewer`: the wheel zooms without Ctrl, by how far it turned, and a drag on the empty ground moves the drawing, as does the right button anywhere. Without `selectable` a drag on the elements moves it too. In a Scene the wheel and the right button do the same. `true` is for a drawing that fills its page. `'pressed'` is for a drawing within a page that scrolls: the camera is direct from a press on the drawing until the pointer leaves it. Off by default.
 
 ## [0.28.4] - 2026-12-12
 

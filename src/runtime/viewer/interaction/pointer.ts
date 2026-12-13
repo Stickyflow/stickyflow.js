@@ -1,11 +1,13 @@
 import { isCameraGesture, resolveOwner } from '../../dom';
 import type { DisplayHandle } from '../display';
 import type { Emitter } from '../events';
+import { MESH_STAGE_ATTR } from '../mesh/stageTypes';
 import type { DirectCamera } from './directCamera';
 import { isSelectionOverlayControl, OwnerPointerController } from './pointerSelection';
 import type { SelectionController } from './selectionController';
 
 const DRAG_THRESHOLD = 4;
+const LEFT_BUTTON_HELD = 1;
 const RIGHT_BUTTON_HELD = 2;
 
 interface PointerDownState {
@@ -53,18 +55,30 @@ class PointerInteractionSession {
     }
   };
 
-  #movesDrawing(event: PointerEvent): boolean {
+  #holdsCamera(event: PointerEvent): boolean {
     return isCameraGesture(event) || (this.#direct.on && (event.buttons & RIGHT_BUTTON_HELD) !== 0);
+  }
+
+  // A finger is left to the page, which scrolls with it.
+  #dragsGround(event: PointerEvent): boolean {
+    return this.#direct.on && event.pointerType !== 'touch' && (event.buttons & LEFT_BUTTON_HELD) !== 0;
+  }
+
+  // Where a drag has nothing else to do. In a Scene it turns the camera.
+  #isGround(target: Element | null): boolean {
+    if (isSelectionOverlayControl(target) || target?.closest(`[${MESH_STAGE_ATTR}]`)) {
+      return false;
+    }
+    return !this.#selectable || !resolveOwner(target);
   }
 
   readonly #onPointerDown = (event: PointerEvent): void => {
     const target = event.target as Element | null;
-    const overContent = Boolean(resolveOwner(target)) || isSelectionOverlayControl(target);
     this.#down = {
       x: event.clientX,
       y: event.clientY,
       moved: false,
-      panable: this.#movesDrawing(event) || !overContent,
+      panable: this.#holdsCamera(event) || this.#isGround(target),
     };
   };
 
@@ -96,7 +110,10 @@ class PointerInteractionSession {
     if (!this.#down.moved) {
       return false;
     }
-    if (this.#down.panable && this.#movesDrawing(event)) {
+    if (this.#down.panable && (this.#holdsCamera(event) || this.#dragsGround(event))) {
+      if (this.#direct.on && event.isTrusted) {
+        this.#display.svg.setPointerCapture?.(event.pointerId);
+      }
       this.#display.panBy(event.movementX, event.movementY);
     }
     return true;

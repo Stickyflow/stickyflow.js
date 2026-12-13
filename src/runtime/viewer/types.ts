@@ -20,7 +20,8 @@ export interface ViewerOptions {
   svg?: string;
   interactive?: boolean;
   selectable?: boolean;
-  // The wheel zooms without a key and the right button moves the drawing, in a Scene as well. True is for a drawing that fills its
+  // The wheel zooms without a key and a drag on its ground moves the drawing, as does the right button anywhere. Without
+  // `selectable` all of it is ground. In a Scene the wheel and the right button do the same. True is for a drawing that fills its
   // page. 'pressed' is for one within a page that scrolls: it holds from a press on the drawing until the pointer leaves it.
   directCamera?: DirectCameraMode;
   // True lays the canvases of shader surfaces under the drawing instead of inside it. Left out, this is done in the browsers that
